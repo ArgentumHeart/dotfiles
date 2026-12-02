@@ -1,0 +1,60 @@
+# Reload: ctrl+shift+comma. All options: `ghostty +show-config --default --docs`
+
+# --- Terminal identity ---
+# (",xterm-256color:Tc") and ssh to hosts without ghostty terminfo keep working.
+term = xterm-256color
+
+# --- Font ---
+font-family = monospace
+font-size = 12
+
+# --- Window ---
+window-decoration = none
+window-width = 100
+window-height = 30
+window-padding-x = 0
+window-padding-y = 0
+
+window-padding-balance = false
+window-padding-color = extend
+
+confirm-close-surface = false
+resize-overlay = never
+app-notifications = no-clipboard-copy
+
+# --- Cursor ---
+cursor-style = underline
+cursor-style-blink = false
+cursor-color = #FF0018
+cursor-text = #0E1019
+
+# Keep the underline cursor at the shell prompt (integration would force a bar)
+shell-integration-features = no-cursor
+
+# --- Mouse / clipboard ---
+mouse-hide-while-typing = true
+copy-on-select = both
+
+# --- Colours ---
+background = #0E1019
+foreground = #FFFAF4
+selection-foreground = #FFFFFF
+selection-background = #002A3B
+bold-color = bright
+
+palette = 0=#232323
+palette = 1=#FF000F
+palette = 2=#8CE10B
+palette = 3=#FFB900
+palette = 4=#008DF8
+palette = 5=#6D43A6
+palette = 6=#00D8EB
+palette = 7=#FFFFFF
+palette = 8=#444444
+palette = 9=#FF2740
+palette = 10=#ABE15B
+palette = 11=#FFD242
+palette = 12=#0092FF
+palette = 13=#9A5FEB
+palette = 14=#67FFF0
+palette = 15=#FFFFFF
