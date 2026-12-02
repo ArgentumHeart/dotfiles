@@ -561,23 +561,37 @@ do
       return builtin.git_files { cwd = vim.fn.expand '~/.config', show_untracked = true }
     end
   end
-  vim.keymap.set('n', '<leader>sn', config_search, { desc = '[S]earch co[N]fig files' })
+  vim.keymap.set('n', '<leader>sn', config_search, { desc = '[S]earch Co[N]fig Files' })
 
   -- [[ File explorer ]]
   vim.pack.add { gh 'stevearc/oil.nvim' }
+  function _G.get_oil_winbar()
+    local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
+    -- 4 spaces = line number gutter width
+    local pad = '    '
+    local dir = require('oil').get_current_dir(bufnr)
+    if dir then
+      return pad .. vim.fn.fnamemodify(dir, ':~')
+    else
+      return pad .. vim.api.nvim_buf_get_name(bufnr)
+    end
+  end
   require('oil').setup {
     columns = {
       'permissions',
+      { 'mtime', format = '%d %b %y  %R' },
       'size',
-      { 'mtime', format = '%Y-%m-%d %H:%M' },
     },
+    default_file_explorer = true,
     view_options = {
-      show_hidden = true,
+      show_hidden = false,
     },
     win_options = {
       cursorline = true,
+      winbar = '%!v:lua.get_oil_winbar()',
     },
     constrain_cursor = 'name',
+    watch_for_changes = true,
   }
   vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
 end
