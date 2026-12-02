@@ -271,11 +271,11 @@ show_menu() {
 
         # Get controller flags
         scan=$(scan_on)
-        pairable=$(pairable_on)
+        # pairable=$(pairable_on)
         discoverable=$(discoverable_on)
 
         # Options passed to rofi
-        options="$devices\n$divider\n$power\n$scan\n$pairable\n$discoverable\nExit"
+        options="$devices\n$divider\n$power\n$scan\n$discoverable\nExit"
     else
         power="Power: off"
         options="$power\nExit"
@@ -298,9 +298,9 @@ show_menu() {
         "$discoverable")
             toggle_discoverable
             ;;
-        "$pairable")
-            toggle_pairable
-            ;;
+        # "$pairable")
+        #     toggle_pairable
+        #     ;;
         *)
             device=$(bluetoothctl devices | grep "$chosen")
             # Open a submenu if a device is selected
