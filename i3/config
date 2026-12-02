@@ -137,17 +137,21 @@ client.background       #ffffff
 ########################################################################
 
 
-workspace $ws1 output DP-0
-workspace $ws2 output DP-0
-workspace $ws3 output DP-0
-workspace $ws4 output DP-0
-workspace $ws5 output DP-0
+# Monitor names as reported by `xrandr`
+set $mon1 DP-0
+set $mon2 DP-2
 
-workspace $ws6 output DP-2
-workspace $ws7 output DP-2
-workspace $ws8 output DP-2
-workspace $ws9 output DP-2
-workspace $ws10 output DP-2
+workspace $ws1 output $mon1
+workspace $ws2 output $mon1
+workspace $ws3 output $mon1
+workspace $ws4 output $mon1
+workspace $ws5 output $mon1
+
+workspace $ws6 output $mon2
+workspace $ws7 output $mon2
+workspace $ws8 output $mon2
+workspace $ws9 output $mon2
+workspace $ws10 output $mon2
 
 exec --no-startup-id i3-msg 'workspace $ws1; exec $term'
 
@@ -217,7 +221,11 @@ bindsym $mod+l exec "sleep 0.1 && i3lock --blur 5"
 
 exec_always setxkbmap -option grp:caps_toggle "us,ru,ua"
 
-exec --no-startup-id ~/.config/i3/launch.sh
+exec --no-startup-id \
+    xrandr --output $mon1 --mode 1920x1080 --rate 360 --scale 1x1 --primary && \
+    xrandr --output $mon2 --mode 2560x1440 --rate 144 --left-of $mon1
+
+exec --no-startup-id systemctl --user import-environment DISPLAY XAUTHORITY && systemctl --user restart opentabletdriver.service
 
 exec feh --bg-fill ~/.config/i3/wallpaper.jpg
 
