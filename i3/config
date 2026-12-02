@@ -149,7 +149,7 @@ workspace $ws8 output DP-2
 workspace $ws9 output DP-2
 workspace $ws10 output DP-2
 
-exec --no-startup-id "i3-msg 'workspace $ws1; exec alacritty'"
+exec --no-startup-id i3-msg 'workspace $ws1; exec $term'
 
 
 assign [class="osu!\.exe"] $ws1
@@ -194,6 +194,11 @@ bindsym XF86AudioLowerVolume exec "pamixer -ud 3 && pamixer --get-volume > /tmp/
 bindsym XF86AudioMute exec "amixer sset Master toggle | sed -En '/\[on\]/ s/.*\[([0-9]+)%\].*/\1/ p; /\[off\]/ s/.*/0/p' | head -1 > /tmp/xobpipe"
 
 bindsym $mod+Shift+p exec gnome-calculator
+
+# rofi menus for bluetooth and wifi
+bindsym $mod+b exec --no-startup-id ~/.config/polybar/scripts/rofi-bluetooth
+bindsym $mod+m exec --no-startup-id networkmanager_dmenu
+
 #bindsym $mod+p exec ~/.scripts/dmshot
 
 ## This will switch the current layout to the 'us'.
