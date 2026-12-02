@@ -537,8 +537,17 @@ do
     { desc = '[S]earch [/] in Open Files' }
   )
 
-  -- Shortcut for searching your Neovim configuration files
-  vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
+  -- Shortcut for searching configuration files: Neovim's own on WSL, the whole
+  -- dotfiles repo in ~/.config (i3, polybar, tmux, ...) on native Linux.
+  local function config_search()
+    if vim.fn.has 'wsl' == 1 then
+      return builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true }
+    else
+      -- Lists what git sees, so the whitelist in ~/.config/.gitignore decides what shows up.
+      return builtin.git_files { cwd = vim.fn.expand '~/.config', show_untracked = true }
+    end
+  end
+  vim.keymap.set('n', '<leader>sn', config_search, { desc = '[S]earch co[N]fig files' })
 
   -- [[ File explorer ]]
   vim.pack.add { gh 'stevearc/oil.nvim' }
