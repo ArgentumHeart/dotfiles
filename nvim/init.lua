@@ -156,6 +156,15 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+  -- Reload buffers for outside changes (needs `focus-events on` in tmux)
+  vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
+    desc = 'Check for external file changes',
+    group = vim.api.nvim_create_augroup('external-change-reload', { clear = true }),
+    callback = function()
+      if vim.fn.getcmdwintype() == '' then vim.cmd 'silent! checktime' end
+    end,
+  })
 end
 
 -- ============================================================
@@ -307,6 +316,10 @@ do
     end,
   }
 
+  vim.pack.add { gh 'nvim-lua/plenary.nvim', gh 'NeogitOrg/neogit' }
+  require('neogit').setup {}
+  vim.keymap.set('n', '<leader>gg', '<cmd>Neogit<CR>', { desc = 'Neo[g]it status' })
+
   -- Useful plugin to show you pending keybinds.
   vim.pack.add { gh 'folke/which-key.nvim' }
   require('which-key').setup {
@@ -317,6 +330,7 @@ do
     spec = {
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
+      { '<leader>g', group = '[G]it' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
@@ -551,7 +565,20 @@ do
 
   -- [[ File explorer ]]
   vim.pack.add { gh 'stevearc/oil.nvim' }
-  require('oil').setup {}
+  require('oil').setup {
+    columns = {
+      'permissions',
+      'size',
+      { 'mtime', format = '%Y-%m-%d %H:%M' },
+    },
+    view_options = {
+      show_hidden = true,
+    },
+    win_options = {
+      cursorline = true,
+    },
+    constrain_cursor = 'name',
+  }
   vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
 end
 
