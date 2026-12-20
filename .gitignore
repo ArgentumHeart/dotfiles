@@ -1,11 +1,1 @@
-/*
-
-!/.gitignore
-!/i3
-!/networkmanager-dmenu
-!/nvim
-!/polybar
-!/tmux
-!/ghostty
-
 /tmux/plugins/
