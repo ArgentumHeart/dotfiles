@@ -1,5 +1,4 @@
 return {
-	-- Formatting: <leader>f formats the file in normal mode, the selection in visual mode
 	{
 		"stevearc/conform.nvim",
 		cmd = "ConformInfo",
@@ -20,8 +19,6 @@ return {
 			},
 		},
 	},
-
-	-- Split a one-line block into indented lines, or join it back into one line
 	{
 		"Wansmer/treesj",
 		keys = {
@@ -29,7 +26,27 @@ return {
 		},
 		opts = { use_default_keymaps = false },
 	},
-
-	-- Match the indentation a file already uses
 	{ "NMAC427/guess-indent.nvim", opts = {} },
+	{
+		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
+		build = ":TSUpdate",
+		config = function()
+			local parsers = {
+				"bash",
+				"c",
+				"html",
+				"javascript",
+				"rust",
+				"tsx",
+				"typescript",
+				"zig",
+			}
+			require("nvim-treesitter").install(parsers)
+			-- turn on treesitter highlighting wherever a parser exists
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function() pcall(vim.treesitter.start) end,
+			})
+		end,
+	},
 }
