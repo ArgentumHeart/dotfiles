@@ -190,7 +190,7 @@ for_window [class="osu!"] floating enable, fullscreen enable
 ####
 ########################################################################
 ########################################################################
-
+bindsym --release Print exec --no-startup-id "maim -s -u -k | xclip -selection clipboard -t image/png"
 
 bindsym XF86AudioRaiseVolume exec "pamixer -ui 3 && pamixer --get-volume > /tmp/xobpipe"
 bindsym XF86AudioLowerVolume exec "pamixer -ud 3 && pamixer --get-volume > /tmp/xobpipe"
